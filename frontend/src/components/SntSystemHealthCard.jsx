@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { Radio, Cpu, Wifi } from 'lucide-react';
 
 export default function SntSystemHealthCard({ systemHealth }) {
@@ -6,99 +7,90 @@ export default function SntSystemHealthCard({ systemHealth }) {
     {
       label: 'Signal System',
       pct: systemHealth.signalAvailability,
-      color: '#10B981',
-      icon: <Radio size={13} color="#059669" />,
+      colorClass: 'bg-green-500',
+      icon: <Radio size={13} className="text-green-600" />,
     },
     {
       label: 'Interlocking',
       pct: systemHealth.interlockingAvailability,
-      color: '#3B82F6',
-      icon: <Cpu size={13} color="#2563EB" />,
+      colorClass: 'bg-blue-500',
+      icon: <Cpu size={13} className="text-blue-600" />,
     },
     {
       label: 'Telecom',
       pct: systemHealth.telecomAvailability,
-      color: '#F59E0B',
-      icon: <Wifi size={13} color="#D97706" />,
+      colorClass: 'bg-amber-500',
+      icon: <Wifi size={13} className="text-amber-600" />,
     },
   ];
 
   return (
-    <div style={{
-      backgroundColor: '#fff',
-      border: '1px solid #E2E8F0',
-      borderRadius: 12,
-      padding: '18px 20px',
-      boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 14,
-    }}>
+    <div className="bg-white border border-slate-200 rounded-xl px-5 py-4 shadow-sm flex flex-col gap-3.5">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <div className="flex justify-between items-start">
         <div>
-          <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A' }}>Signal &amp; System Health</div>
-          <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 2 }}>Real-time S&T infrastructure status</div>
+          <div className="text-sm font-bold text-slate-900">Signal &amp; System Health</div>
+          <div className="text-[11px] text-slate-400 mt-0.5">Real-time S&T infrastructure status</div>
         </div>
-        <span style={{ fontSize: 10, fontWeight: 700, padding: '3px 8px', background: '#FEF3C7', color: '#92400E', border: '1px solid #FDE68A', borderRadius: 6 }}>
+        <span className="text-[10px] font-bold px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-200 rounded-md">
           Simulated Telemetry
         </span>
       </div>
 
       {/* Primary stat — Signal Availability */}
-      <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 10, padding: '12px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 flex justify-between items-center">
         <div>
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">
             Signal Availability
           </div>
-          <div style={{ fontSize: 28, fontWeight: 800, color: '#1D4ED8', marginTop: 2 }}>
+          <div className="text-[28px] font-extrabold text-blue-700 mt-0.5 leading-none">
             {systemHealth.signalAvailability}%
           </div>
         </div>
-        <div style={{ textAlign: 'right' }}>
-          <span style={{ fontSize: 11, fontWeight: 700, padding: '4px 10px', background: '#DCFCE7', color: '#14532D', borderRadius: 20 }}>
+        <div className="text-right">
+          <span className="text-[11px] font-bold px-2.5 py-1 bg-green-100 text-green-900 rounded-full inline-block">
             Target &gt; 95%
           </span>
-          <div style={{ fontSize: 10, color: '#94A3B8', marginTop: 4 }}>
+          <div className="text-[10px] text-slate-400 mt-1.5">
             Last sync: {systemHealth.lastSyncTime}
           </div>
         </div>
       </div>
 
       {/* System Availability Bars */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className="flex flex-col gap-2.5">
         {bars.map((b) => (
           <div key={b.label}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600, color: '#334155' }}>
+            <div className="flex justify-between items-center mb-1">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                 {b.icon} {b.label}
               </div>
-              <span style={{ fontSize: 12, fontWeight: 800, color: '#1E293B' }}>{b.pct}%</span>
+              <span className="text-xs font-extrabold text-slate-800">{b.pct}%</span>
             </div>
-            <div style={{ width: '100%', background: '#F1F5F9', borderRadius: 6, height: 8, overflow: 'hidden' }}>
-              <div style={{ width: `${b.pct}%`, height: '100%', backgroundColor: b.color, borderRadius: 6 }} />
+            <div className="w-full bg-slate-100 rounded-md h-2 overflow-hidden flex">
+              <div className={`h-full rounded-md ${b.colorClass}`} style={{ width: `${b.pct}%` }} />
             </div>
           </div>
         ))}
       </div>
 
       {/* Counter grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
-        <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 8, padding: '8px 10px', textAlign: 'center' }}>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#991B1B' }}>Critical Assets</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: '#7F1D1D', marginTop: 2 }}>
+      <div className="grid grid-cols-3 gap-2">
+        <div className="bg-red-50 border border-red-200 rounded-lg py-2 px-2.5 text-center">
+          <div className="text-[10px] font-semibold text-red-800">Critical Assets</div>
+          <div className="text-xl font-extrabold text-red-900 mt-0.5">
             {systemHealth.criticalAssetsCount}
           </div>
         </div>
-        <div style={{ background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 8, padding: '8px 10px', textAlign: 'center' }}>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#92400E' }}>High Risk</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: '#78350F', marginTop: 2 }}>
+        <div className="bg-amber-50 border border-amber-200 rounded-lg py-2 px-2.5 text-center">
+          <div className="text-[10px] font-semibold text-amber-800">High Risk</div>
+          <div className="text-xl font-extrabold text-amber-900 mt-0.5">
             {systemHealth.highRiskAssetsCount}
           </div>
         </div>
-        <div style={{ background: '#FFF7ED', border: '1px solid #FED7AA', borderRadius: 8, padding: '8px 10px', textAlign: 'center' }}>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#9A3412' }}>Open Faults</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: '#7C2D12', marginTop: 2 }}>
+        <div className="bg-orange-50 border border-orange-200 rounded-lg py-2 px-2.5 text-center">
+          <div className="text-[10px] font-semibold text-orange-800">Open Faults</div>
+          <div className="text-xl font-extrabold text-orange-900 mt-0.5">
             {systemHealth.openFaultsCount}
           </div>
         </div>
@@ -106,3 +98,15 @@ export default function SntSystemHealthCard({ systemHealth }) {
     </div>
   );
 }
+
+SntSystemHealthCard.propTypes = {
+  systemHealth: PropTypes.shape({
+    signalAvailability: PropTypes.number.isRequired,
+    interlockingAvailability: PropTypes.number.isRequired,
+    telecomAvailability: PropTypes.number.isRequired,
+    criticalAssetsCount: PropTypes.number.isRequired,
+    highRiskAssetsCount: PropTypes.number.isRequired,
+    openFaultsCount: PropTypes.number.isRequired,
+    lastSyncTime: PropTypes.string.isRequired,
+  }).isRequired,
+};

@@ -1,51 +1,71 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import StatusBadge from './StatusBadge';
+
+const deptStyles = {
+  'Engineering': 'bg-indigo-100 text-indigo-800',
+  'S&T': 'bg-amber-100 text-amber-900',
+  default: 'bg-pink-100 text-pink-800'
+};
 
 export default function OperatingBlockRequests({ requests }) {
   return (
-    <div style={{
-      backgroundColor: '#fff',
-      border: '1px solid #E2E8F0',
-      borderRadius: 12,
-      overflow: 'hidden',
-      boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-    }}>
-      <div style={{ padding: '16px 20px', borderBottom: '1px solid #E2E8F0', background: '#F8FAFC' }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A' }}>Department Block Requests</div>
-        <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 2 }}>Maintenance requests submitted by Engineering, S&T, and TRD</div>
+    <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+      <div className="px-5 py-4 border-b border-slate-200 bg-slate-50">
+        <div className="text-sm font-bold text-slate-900">Department Block Requests</div>
+        <div className="text-[11px] text-slate-400 mt-0.5">Maintenance requests submitted by Engineering, S&T, and TRD</div>
       </div>
       
-      <div style={{ overflowX: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs">
           <thead>
-            <tr style={{ background: '#fff' }}>
+            <tr className="bg-white">
               {['Req ID', 'Dept', 'Task', 'Section', 'Window', 'Duration', 'Priority', 'Status'].map((h) => (
-                <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontSize: 10, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em', borderBottom: '1px solid #E2E8F0', whiteSpace: 'nowrap' }}>
+                <th key={h} className="px-3.5 py-2.5 text-left text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-slate-200 whitespace-nowrap">
                   {h}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {requests.map((r, i) => (
-              <tr key={r.reqId} style={{ borderBottom: '1px solid #F1F5F9', background: i % 2 === 0 ? '#fff' : '#FAFAFA' }}>
-                <td style={{ padding: '10px 14px', fontWeight: 800, color: '#475569' }}>{r.reqId}</td>
-                <td style={{ padding: '10px 14px' }}>
-                  <span style={{ fontSize: 10, fontWeight: 700, padding: '3px 6px', borderRadius: 4, background: r.dept === 'Engineering' ? '#E0E7FF' : r.dept === 'S&T' ? '#FEF3C7' : '#FCE7F3', color: r.dept === 'Engineering' ? '#3730A3' : r.dept === 'S&T' ? '#92400E' : '#9D174D' }}>
-                    {r.badge}
-                  </span>
-                </td>
-                <td style={{ padding: '10px 14px', fontWeight: 700, color: '#1E293B' }}>{r.task}</td>
-                <td style={{ padding: '10px 14px', fontWeight: 600, color: '#475569' }}>{r.section}</td>
-                <td style={{ padding: '10px 14px', fontFamily: 'monospace', color: '#334155' }}>{r.window}</td>
-                <td style={{ padding: '10px 14px', color: '#475569' }}>{r.duration}</td>
-                <td style={{ padding: '10px 14px' }}><StatusBadge status={r.priority} /></td>
-                <td style={{ padding: '10px 14px' }}><StatusBadge status={r.status} /></td>
-              </tr>
-            ))}
+            {requests.map((r, i) => {
+              const deptStyle = deptStyles[r.dept] || deptStyles.default;
+              return (
+                <tr key={r.reqId} className={`border-b border-slate-100 hover:bg-blue-50 transition-colors ${i % 2 === 0 ? 'bg-white' : 'bg-neutral-50'}`}>
+                  <td className="px-3.5 py-2.5 font-extrabold text-slate-600">{r.reqId}</td>
+                  <td className="px-3.5 py-2.5">
+                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${deptStyle}`}>
+                      {r.badge}
+                    </span>
+                  </td>
+                  <td className="px-3.5 py-2.5 font-bold text-slate-800">{r.task}</td>
+                  <td className="px-3.5 py-2.5 font-semibold text-slate-600">{r.section}</td>
+                  <td className="px-3.5 py-2.5 font-mono text-slate-700">{r.window}</td>
+                  <td className="px-3.5 py-2.5 text-slate-600">{r.duration}</td>
+                  <td className="px-3.5 py-2.5"><StatusBadge status={r.priority} /></td>
+                  <td className="px-3.5 py-2.5"><StatusBadge status={r.status} /></td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
     </div>
   );
 }
+
+OperatingBlockRequests.propTypes = {
+  requests: PropTypes.arrayOf(
+    PropTypes.shape({
+      reqId: PropTypes.string.isRequired,
+      dept: PropTypes.string.isRequired,
+      badge: PropTypes.string.isRequired,
+      task: PropTypes.string.isRequired,
+      section: PropTypes.string.isRequired,
+      window: PropTypes.string.isRequired,
+      duration: PropTypes.string.isRequired,
+      priority: PropTypes.string.isRequired,
+      status: PropTypes.string.isRequired,
+    })
+  ).isRequired,
+};

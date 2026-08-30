@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PropTypes from 'prop-types';
 import StatusBadge from './StatusBadge';
 import { Eye, CalendarPlus, Search, Zap } from 'lucide-react';
 
@@ -18,79 +19,43 @@ export default function TrdFaultTable({ tasks, onSelectTask, onRequestBlock }) {
     return matchSearch && matchSev;
   });
 
-  const riskColor = (pct) =>
-    pct >= 80 ? '#DC2626' : pct >= 60 ? '#D97706' : '#16A34A';
+  const riskColorClass = (pct) =>
+    pct >= 80 ? 'bg-red-600 text-red-600' : pct >= 60 ? 'bg-amber-600 text-amber-600' : 'bg-green-600 text-green-600';
 
   return (
-    <div style={{
-      backgroundColor: '#fff',
-      border: '1px solid #E2E8F0',
-      borderRadius: 12,
-      overflow: 'hidden',
-      boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-    }}>
+    <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
       {/* Controls */}
-      <div style={{
-        padding: '14px 18px',
-        background: '#F8FAFC',
-        borderBottom: '1px solid #E2E8F0',
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 10,
-      }}>
+      <div className="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
         <div>
-          <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div className="text-sm font-bold text-slate-900 flex items-center gap-2">
             Critical Traction Tasks
-            <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', background: '#DBEAFE', color: '#1E3A8A', borderRadius: 20 }}>
+            <span className="text-[11px] font-bold px-2 py-0.5 bg-blue-100 text-blue-900 rounded-full">
               {filtered.length} Active
             </span>
           </div>
-          <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 2 }}>
+          <div className="text-[11px] text-slate-400 mt-0.5">
             Click any row to inspect AI failure risk &amp; request maintenance block
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <div style={{ position: 'relative' }}>
+        <div className="flex gap-2 items-center">
+          <div className="relative">
             <Search
               size={14}
-              color="#94A3B8"
-              style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)' }}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
             />
             <input
               type="text"
               placeholder="Search Task, Asset, KM, Equipment..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              style={{
-                paddingLeft: 30,
-                paddingRight: 12,
-                paddingTop: 7,
-                paddingBottom: 7,
-                border: '1px solid #CBD5E1',
-                borderRadius: 8,
-                fontSize: 12,
-                width: 220,
-                fontFamily: 'inherit',
-                outline: 'none',
-              }}
+              className="pl-8 pr-3 py-1.5 border border-slate-300 rounded-lg text-xs w-56 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
             />
           </div>
           <select
             value={sevFilter}
             onChange={(e) => setSevFilter(e.target.value)}
-            style={{
-              padding: '7px 10px',
-              border: '1px solid #CBD5E1',
-              borderRadius: 8,
-              fontSize: 12,
-              fontWeight: 600,
-              fontFamily: 'inherit',
-              outline: 'none',
-              cursor: 'pointer',
-            }}
+            className="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold outline-none cursor-pointer focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all bg-white"
           >
             <option value="ALL">All Severities</option>
             <option value="CRITICAL">Critical</option>
@@ -102,10 +67,10 @@ export default function TrdFaultTable({ tasks, onSelectTask, onRequestBlock }) {
       </div>
 
       {/* Table */}
-      <div style={{ overflowX: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs border-collapse">
           <thead>
-            <tr style={{ background: '#F1F5F9' }}>
+            <tr className="bg-slate-100">
               {[
                 'Task ID', 'Asset ID', 'Location', 'Section',
                 'Equipment Type', 'Defect Type', 'Severity',
@@ -113,17 +78,7 @@ export default function TrdFaultTable({ tasks, onSelectTask, onRequestBlock }) {
               ].map((h) => (
                 <th
                   key={h}
-                  style={{
-                    padding: '10px 11px',
-                    textAlign: 'left',
-                    fontSize: 10,
-                    fontWeight: 700,
-                    color: '#64748B',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    borderBottom: '1px solid #E2E8F0',
-                    whiteSpace: 'nowrap',
-                  }}
+                  className="px-2.5 py-2.5 text-left text-[10px] font-bold text-slate-500 uppercase tracking-widest border-b border-slate-200 whitespace-nowrap"
                 >
                   {h}
                 </th>
@@ -135,7 +90,7 @@ export default function TrdFaultTable({ tasks, onSelectTask, onRequestBlock }) {
               <tr>
                 <td
                   colSpan={13}
-                  style={{ padding: 32, textAlign: 'center', color: '#94A3B8', fontSize: 13 }}
+                  className="p-8 text-center text-slate-400 text-[13px]"
                 >
                   No tasks match the current filter.
                 </td>
@@ -145,111 +100,78 @@ export default function TrdFaultTable({ tasks, onSelectTask, onRequestBlock }) {
                 <tr
                   key={task.taskId}
                   onClick={() => onSelectTask(task)}
-                  style={{
-                    background: i % 2 === 0 ? '#fff' : '#FAFAFA',
-                    cursor: 'pointer',
-                    borderBottom: '1px solid #F1F5F9',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#EFF6FF')}
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.backgroundColor = i % 2 === 0 ? '#fff' : '#FAFAFA')
-                  }
+                  className={`cursor-pointer border-b border-slate-100 hover:bg-blue-50 transition-colors ${i % 2 === 0 ? 'bg-white' : 'bg-neutral-50'}`}
                 >
-                  <td style={{ padding: '9px 11px', fontWeight: 800, color: '#6366F1' }}>
+                  <td className="px-2.5 py-2 font-extrabold text-indigo-500">
                     {task.taskId}
                   </td>
-                  <td style={{ padding: '9px 11px', fontFamily: 'monospace', fontWeight: 600, color: '#1E293B' }}>
+                  <td className="px-2.5 py-2 font-mono font-semibold text-slate-800">
                     {task.assetId}
                   </td>
-                  <td style={{ padding: '9px 11px', fontWeight: 600, color: '#1E293B' }}>
+                  <td className="px-2.5 py-2 font-semibold text-slate-800">
                     {task.location}
                   </td>
-                  <td style={{ padding: '9px 11px', color: '#475569' }}>
+                  <td className="px-2.5 py-2 text-slate-600">
                     {task.section}
                   </td>
-                  <td style={{ padding: '9px 11px', fontWeight: 600, color: '#4338CA' }}>
+                  <td className="px-2.5 py-2 font-semibold text-indigo-700">
                     {task.equipment}
                   </td>
-                  <td style={{ padding: '9px 11px', color: '#334155', fontWeight: 500 }}>
+                  <td className="px-2.5 py-2 text-slate-700 font-medium">
                     {task.defectType}
                   </td>
-                  <td style={{ padding: '9px 11px' }}>
+                  <td className="px-2.5 py-2">
                     <StatusBadge status={task.severity} />
                   </td>
-                  <td style={{ padding: '9px 11px', fontWeight: 600, color: '#475569' }}>
+                  <td className="px-2.5 py-2 font-semibold text-slate-600">
                     {task.duration}
                   </td>
-                  <td style={{ padding: '9px 11px' }}>
+                  <td className="px-2.5 py-2">
                     {task.disconnectionRequired === 'Required' ? (
-                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#D97706', fontWeight: 700, fontSize: 11 }}>
+                       <span className="inline-flex items-center gap-1 text-amber-600 font-bold text-[11px]">
                          <Zap size={12} /> Required
                        </span>
                     ) : (
-                      <span style={{ color: '#94A3B8', fontSize: 11 }}>No</span>
+                      <span className="text-slate-400 text-[11px]">No</span>
                     )}
                   </td>
 
                   {/* AI Risk bar */}
-                  <td style={{ padding: '9px 11px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span style={{ fontWeight: 800, color: riskColor(task.aiRiskPct), minWidth: 32 }}>
+                  <td className="px-2.5 py-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className={`font-extrabold min-w-[32px] ${riskColorClass(task.aiRiskPct).split(' ')[1]}`}>
                         {task.aiRiskPct}%
                       </span>
-                      <div style={{ width: 50, height: 5, background: '#E2E8F0', borderRadius: 4, overflow: 'hidden' }}>
+                      <div className="w-12 h-1.5 bg-slate-200 rounded overflow-hidden flex">
                         <div
-                          style={{
-                            width: `${task.aiRiskPct}%`,
-                            height: '100%',
-                            backgroundColor: riskColor(task.aiRiskPct),
-                            borderRadius: 4,
-                          }}
+                          className={`h-full rounded ${riskColorClass(task.aiRiskPct).split(' ')[0]}`}
+                          style={{ width: `${task.aiRiskPct}%` }}
                         />
                       </div>
                     </div>
                   </td>
 
-                  <td style={{ padding: '9px 11px' }}>
+                  <td className="px-2.5 py-2">
                     <StatusBadge status={task.priority} />
                   </td>
-                  <td style={{ padding: '9px 11px' }}>
+                  <td className="px-2.5 py-2">
                     <StatusBadge status={task.status} />
                   </td>
 
-                  <td style={{ padding: '9px 11px' }} onClick={(e) => e.stopPropagation()}>
-                    <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
+                  <td className="px-2.5 py-2" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex gap-1.5 items-center">
                       <button
                         onClick={() => onSelectTask(task)}
                         title="View Details"
-                        style={{
-                          padding: 5,
-                          border: 'none',
-                          background: '#F1F5F9',
-                          borderRadius: 6,
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                        }}
+                        className="p-1.5 bg-slate-100 rounded-md hover:bg-slate-200 transition-colors text-slate-600 flex items-center justify-center"
                       >
-                        <Eye size={14} color="#475569" />
+                        <Eye size={14} />
                       </button>
                       <button
                         onClick={() => onRequestBlock(task)}
-                        style={{
-                          padding: '4px 8px',
-                          background: '#D97706',
-                          border: 'none',
-                          borderRadius: 6,
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 4,
-                          color: '#fff',
-                          fontSize: 11,
-                          fontWeight: 700,
-                          fontFamily: 'inherit',
-                        }}
+                        className="px-2 py-1 bg-amber-600 hover:bg-amber-700 rounded-md flex items-center gap-1 text-white text-[11px] font-bold transition-colors"
                       >
-                        <CalendarPlus size={12} color="#fff" /> Block
+                        <CalendarPlus size={12} /> Block
                       </button>
                     </div>
                   </td>
@@ -262,3 +184,24 @@ export default function TrdFaultTable({ tasks, onSelectTask, onRequestBlock }) {
     </div>
   );
 }
+
+TrdFaultTable.propTypes = {
+  tasks: PropTypes.arrayOf(
+    PropTypes.shape({
+      taskId: PropTypes.string.isRequired,
+      assetId: PropTypes.string.isRequired,
+      location: PropTypes.string.isRequired,
+      section: PropTypes.string.isRequired,
+      equipment: PropTypes.string.isRequired,
+      defectType: PropTypes.string.isRequired,
+      severity: PropTypes.string.isRequired,
+      duration: PropTypes.string.isRequired,
+      disconnectionRequired: PropTypes.string.isRequired,
+      aiRiskPct: PropTypes.number.isRequired,
+      priority: PropTypes.string.isRequired,
+      status: PropTypes.string.isRequired,
+    })
+  ).isRequired,
+  onSelectTask: PropTypes.func.isRequired,
+  onRequestBlock: PropTypes.func.isRequired,
+};
