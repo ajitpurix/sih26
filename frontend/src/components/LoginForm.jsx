@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { User, Lock, Eye, EyeOff, Building2, ShieldCheck, CheckCircle2, Train, ArrowRight } from 'lucide-react';
 
 export default function LoginForm({ selectedDepartment, setSelectedDepartment }) {
-  const [employeeId, setEmployeeId] = useState('');
+  const navigate = useNavigate();
+  const [employeeId, setEmployeeId] = useState('ENG001');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
@@ -17,6 +19,14 @@ export default function LoginForm({ selectedDepartment, setSelectedDepartment })
     'Planning Officer': 'Divisional Sr. DOM / Sr. DEN / Sr. DSTE Block Approval Portal',
   };
 
+  const deptRoutes = {
+    'Engineering': '/engineering/dashboard',
+    'S&T': '/snt/dashboard',
+    'Traction': '/trd/dashboard',
+    'Operating / Control': '/operating/dashboard',
+    'Planning Officer': '/coming-soon',
+  };
+
   const handleLoginSubmit = (e) => {
     e.preventDefault();
     if (!employeeId || !password || !selectedDepartment) {
@@ -29,8 +39,10 @@ export default function LoginForm({ selectedDepartment, setSelectedDepartment })
       setLoginSuccess(true);
       setTimeout(() => {
         setLoginSuccess(false);
-      }, 5000);
-    }, 1200);
+        const route = deptRoutes[selectedDepartment] || '/engineering/dashboard';
+        navigate(route);
+      }, 800);
+    }, 800);
   };
 
   return (
